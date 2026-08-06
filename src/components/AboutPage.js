@@ -168,36 +168,28 @@ const AboutPage = () => {
             animate={{ opacity: 1, transition: { duration: 1, delay: 1 } }}
           >
             <ContentWrapper>
-              I'm an AI/ML Developer and Full Stack Engineer based in India with a
-              specialization in Computer Science and Engineering (AI). I enjoy building
-              intelligent systems and seamless software experiences.
+              I'm an innovative, result-oriented engineer based in Ahmedabad,
+              Gujarat, seeking to work as a Lead Software Engineer. I specialize
+              in Natural Language Processing (NLP), Large Language Models (LLMs),
+              Computer Vision, and Neural Networks.
               <br />
               <br />
-              I've worked with technologies like Python, Flask, .NET, React.js, and
-              TensorFlow, contributing to projects ranging from LLM-based sales chatbots
-              to accounting integrations with QuickBooks and Xero. My passion lies in
-              research-driven development, especially in fields like NLP, LLMs, and
-              Computer Vision.
+              Currently, I'm an Associate AI Executor at E2M, where I architect
+              end-to-end RAG systems, multi-agent LLM workflows with LangChain and
+              LangGraph, and scalable FastAPI/Flask microservices. Previously, I
+              built OAuth 2.0 accounting integrations at Satva Solutions and
+              shipped responsive React UIs at Brainybeam.
               <br />
               <br />
-              During my internships at PinnacleWorks, Brainybeam, and Satva Solutions, I
-              gained hands-on experience with machine learning, frontend development, and
-              real-time backend integrations. I've also contributed to publication work in
-              AI cybersecurity and earned certifications from Microsoft and Oracle in AI
-              fundamentals and Generative AI.
+              I hold a B.Tech. in CSE (AI) from Parul University (CGPA 8.50/10.0)
+              and have published on AI cybersecurity. I'm Microsoft Azure AI
+              Fundamentals and Oracle Generative AI certified, and thrive at the
+              intersection of research and production engineering.
               <br />
               <br />
-              I'm a quick learner and a self-motivated team player who values
-              responsibility, innovation, and clear communication. I thrive in both
-              collaborative and independent roles and always strive to deliver
-              high-quality, impactful solutions.
-              <br />
-              <br />
-              Beyond technical skills, I'm passionate about exploring emerging technologies
-              and staying updated with the latest trends in AI and software development.
-              I believe in continuous learning and actively participate in tech communities
-              and open-source projects to expand my knowledge and contribute to the
-              developer ecosystem.
+              Beyond the stack, I'm a quick learner and collaborative team player
+              who values clear communication, ownership, and continuous learning —
+              always shipping high-quality, impactful solutions.
             </ContentWrapper>
           </Main>
 

@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { DarkTheme, mediaQueries } from "../components/Themes";
+import resume from "../assets/Aditya_Resume.pdf";
 
 const Logo = styled.h1`
   display: inline-block;
@@ -23,9 +24,8 @@ const Logo = styled.h1`
 
 const LogoComponent = (props) => {
   return (
-    // Aditya Raj Resume
     <Logo
-      onClick={() => window.open("https://drive.google.com/file/d/1Nv4iV0afpLUuYwUzMwvF78X5w_mpXlMu/view?usp=sharing")}
+      onClick={() => window.open(resume, "_blank", "noopener,noreferrer")}
       color={props.theme}
     >
       AR

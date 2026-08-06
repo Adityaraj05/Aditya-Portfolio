@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import styled from "styled-components";
-import Me from "../assets/Images/adi.jpg";
+import Me from "../assets/Images/adiitya.png";
 import { mediaQueries } from "./Themes";
 
 const Box = styled(motion.div)`
@@ -88,49 +88,29 @@ const SubBox = styled.div`
   
   .pic {
     position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translate(-50%, 0%);
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center top;
-    max-width: 400px;
-    max-height: 100%;
+    transform: scale(1.43);
+    transform-origin: top center;
   }
   
   ${mediaQueries(50)`
     width: 100%;
     height: 40%;
     .pic {
-      width: 70%;
-      height: auto;
-      max-height: 100%;
-      object-fit: contain;
-    }
-  `};
-
-  ${mediaQueries(40)`
-    .pic {
-      width: 80%;
-      height: auto;
-      object-fit: contain;
-    }
-  `};
-
-  ${mediaQueries(30)`
-    .pic {
-      width: 90%;
-      height: auto;
-      object-fit: contain;
-    }
-  `};
-  
-  ${mediaQueries(20)`
-    .pic {
-      width: 80%;
-      height: auto;
-      object-fit: contain;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.43);
+      transform-origin: top center;
     }
   `};
 `;
@@ -187,8 +167,8 @@ const Intro = () => {
           <h1>Hi,</h1>
           <h3>I'm Aditya Raj.</h3>
           <h6>
-            Not Your Average Software Engineer
-            Get ready to turn your ideas into reality.
+            Associate AI Executor · NLP, LLMs &amp; Full-Stack Engineering
+            Turning ideas into intelligent, production-ready systems.
           </h6>
         </Text>
       </SubBox>

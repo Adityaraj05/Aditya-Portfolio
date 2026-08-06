@@ -303,22 +303,24 @@ const MySkillsPage = () => {
             transition={{ delay: 0.2, duration: 0.6 }}
           >
             <Title>
-              <Design width={40} height={40} /> AI/ML Developer
+              <Design width={40} height={40} /> AI / LLM Engineering
             </Title>
             <Description>
-              I'm passionate about building intelligent applications using Machine Learning, NLP, LLMs, and Computer Vision.
+              Building production RAG systems, multi-agent workflows, and intelligent
+              applications across NLP, LLMs, and Computer Vision.
             </Description>
             
             <SectionTitle>Key Projects</SectionTitle>
             <ProjectsList>
-              <li>Sales Data Chatbot using Mixtral-8x7B, Flask, and Astra DB</li>
-              <li>Text-to-Image Generation Pipeline using Stable Diffusion</li>
+              <li>RAGWebChatBot — RAG chat with OpenRouter &amp; Supabase</li>
+              <li>Blog Generation Automation Pipeline / MCP Client</li>
+              <li>SEO intelligence with SEMrush &amp; DataForSEO APIs</li>
             </ProjectsList>
             
             <SectionTitle>Technologies</SectionTitle>
             <SkillsList>
-              <li>Python, Flask, TensorFlow, Hugging Face, Astra DB</li>
-              <li>LLMs, Neural Networks, NLP, Computer Vision</li>
+              <li>Python, TensorFlow, LangChain, LangGraph, Hugging Face</li>
+              <li>RAG, CrewAI, Autogen, MCP, Pinecone, Prompt Engineering</li>
             </SkillsList>
           </Main>
 
@@ -328,22 +330,24 @@ const MySkillsPage = () => {
             transition={{ delay: 0.4, duration: 0.6 }}
           >
             <Title>
-              <Develope width={40} height={40} /> Research & Engineering
+              <Develope width={40} height={40} /> Full-Stack &amp; Platforms
             </Title>
             <Description>
-              I enjoy bridging research and engineering — turning AI innovations into real-world solutions.
+              Shipping scalable APIs, integrations, and frontends — from FastAPI
+              microservices to OAuth accounting sync and React UIs.
             </Description>
             
             <SectionTitle>Experience Highlights</SectionTitle>
             <ProjectsList>
-              <li>Accounting API integration with QuickBooks & Xero (.NET, OAuth 2.0)</li>
-              <li>Frontend development using React.js, Bootstrap</li>
+              <li>Associate AI Executor @ E2M — RAG, agents, FastAPI (Jul 2025–Present)</li>
+              <li>Software Developer @ Satva — QuickBooks &amp; Xero OAuth sync</li>
+              <li>Frontend Web Developer @ Brainybeam — React.js UIs</li>
             </ProjectsList>
             
-            <SectionTitle>Tools & Skills</SectionTitle>
+            <SectionTitle>Tools &amp; Skills</SectionTitle>
             <SkillsList>
-              <li>ASP.NET, C#, React.js, GitHub, VS Code</li>
-              <li>Teamwork, Leadership, Communication</li>
+              <li>Python, C#, JavaScript, React.js, Flask, FastAPI, ASP.NET</li>
+              <li>Supabase, Docker, Railway, Vercel, n8n, Zapier, Git</li>
             </SkillsList>
           </Main>
 

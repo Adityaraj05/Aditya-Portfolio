@@ -101,12 +101,9 @@ const Contact = styled.a`
   text-decoration: none;
   z-index: 1;
 
-  /* On mobile, dark panel covers the top — flip to light text */
-  ${(props) =>
-    props.click &&
-    mediaQueries(50)`
-      color: ${props.theme.body};
-    `}
+  @media (max-width: 50em) {
+    color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
+  }
 `;
 const BLOG = styled(NavLink)`
   color: ${(props) => props.theme.text};
@@ -117,12 +114,10 @@ const BLOG = styled(NavLink)`
   z-index: 1;
   text-decoration: none;
 
-  ${(props) =>
-    props.click &&
-    mediaQueries(50)`
-      color: ${props.theme.body};
-      text-shadow: 0 0 4px #000;
-    `}
+  @media (max-width: 50em) {
+    top: ${(props) => (props.click ? "35%" : "50%")};
+    color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
+  }
 `;
 const WORK = styled(NavLink)`
   color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
@@ -133,11 +128,10 @@ const WORK = styled(NavLink)`
   z-index: 1;
   text-decoration: none;
 
-  ${(props) =>
-    props.click &&
-    mediaQueries(50)`
-      text-shadow: 0 0 4px #000;
-    `}
+  @media (max-width: 50em) {
+    top: ${(props) => (props.click ? "35%" : "50%")};
+    color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
+  }
 `;
 const BottomBar = styled.div`
   position: absolute;
@@ -151,30 +145,18 @@ const BottomBar = styled.div`
 `;
 
 const ABOUT = styled(NavLink)`
-  /* Desktop: left side goes dark when clicked → light text */
   color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
   text-decoration: none;
   z-index: 1;
 
-  /* Mobile: bottom stays light → keep dark text */
-  ${(props) =>
-    props.click &&
-    mediaQueries(50)`
-      color: ${props.theme.text};
-    `}
+  @media (max-width: 50em) {
+    color: ${(props) => props.theme.text};
+  }
 `;
 const SKILLS = styled(NavLink)`
-  /* Always on the light side (desktop right / mobile bottom) */
   color: ${(props) => props.theme.text};
   text-decoration: none;
   z-index: 1;
-
-  /* If dark panel ever covers it on small screens mid-transition, stay readable */
-  ${(props) =>
-    props.click &&
-    mediaQueries(50)`
-      color: ${props.theme.text};
-    `}
 `;
 const DarkDiv = styled.div`
   position: absolute;

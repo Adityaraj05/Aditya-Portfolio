@@ -43,22 +43,22 @@ const Box = styled(motion.div)`
   `};
 
   ${mediaQueries(50)`
-    width: 50vw;
-    background-size: 100% 2px;
-    flex-direction:column;
-    justify-content:space-between;
+    width: 70vw;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
   `};
 
   ${mediaQueries(40)`
-    width: 60vw;
+    width: 75vw;
   `};
 
   ${mediaQueries(30)`
-    width: 70vw;
+    width: 80vw;
   `};
   
   ${mediaQueries(20)`
-    width: 60vw;
+    width: 85vw;
   `};
 
   @media only screen and (max-width: 50em) {
@@ -100,17 +100,17 @@ const SubBox = styled.div`
   
   ${mediaQueries(50)`
     width: 100%;
-    height: 40%;
+    height: 50%;
+    flex: 0 0 50%;
+
     .pic {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
-      transform: scale(1.43);
-      transform-origin: top center;
+      object-position: center 20%;
+      transform: none;
     }
   `};
 `;
@@ -125,22 +125,41 @@ const Text = styled(motion.div)`
   flex-direction: column;
   justify-content: space-evenly;
 
+  h1,
+  h3,
+  h6 {
+    margin: 0;
+  }
+
   & > *:last-child {
     color: ${(props) => `rgba(${props.theme.bodyRgba},0.6)`};
     font-size: calc(0.5rem + 1.5vw);
     font-weight: 300;
 
+    ${mediaQueries(50)`
+      font-size: calc(0.55rem + 0.8vw);
+      line-height: 1.35;
+    `};
+
     ${mediaQueries(40)`
-      font-size: calc(0.5rem + 1vw);
+      font-size: calc(0.5rem + 0.9vw);
     `};
   }
 
+  ${mediaQueries(50)`
+    width: 100%;
+    height: 100%;
+    justify-content: space-evenly;
+    padding: 1rem 1.25rem;
+    font-size: calc(0.9rem + 1.2vw);
+  `};
+
   ${mediaQueries(40)`
-    font-size: calc(1rem + 1.5vw);
+    font-size: calc(0.85rem + 1.2vw);
   `};
   
   ${mediaQueries(20)`
-    padding: 1rem;
+    padding: 0.75rem 1rem;
   `};
 `;
 

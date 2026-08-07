@@ -94,25 +94,35 @@ const Center = styled.button`
 `;
 
 const Contact = styled.a`
-  color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
+  color: ${(props) => props.theme.text};
   position: absolute;
   top: 2rem;
   right: calc(1rem + 2vw);
   text-decoration: none;
   z-index: 1;
+
+  /* On mobile, dark panel covers the top — flip to light text */
+  ${(props) =>
+    props.click &&
+    mediaQueries(50)`
+      color: ${props.theme.body};
+    `}
 `;
 const BLOG = styled(NavLink)`
-  color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
+  color: ${(props) => props.theme.text};
   position: absolute;
   top: 50%;
   right: calc(1rem + 2vw);
   transform: rotate(90deg) translate(-50%, -50%);
   z-index: 1;
-
   text-decoration: none;
-  @media only screen and (max-width: 50em) {
-    text-shadow: ${(props) => (props.click ? "0 0 4px #000" : "none")};
-  }
+
+  ${(props) =>
+    props.click &&
+    mediaQueries(50)`
+      color: ${props.theme.body};
+      text-shadow: 0 0 4px #000;
+    `}
 `;
 const WORK = styled(NavLink)`
   color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
@@ -122,9 +132,12 @@ const WORK = styled(NavLink)`
   transform: translate(-50%, -50%) rotate(-90deg);
   z-index: 1;
   text-decoration: none;
-  @media only screen and (max-width: 50em) {
-    text-shadow: ${(props) => (props.click ? "0 0 4px #000" : "none")};
-  }
+
+  ${(props) =>
+    props.click &&
+    mediaQueries(50)`
+      text-shadow: 0 0 4px #000;
+    `}
 `;
 const BottomBar = styled.div`
   position: absolute;
@@ -138,13 +151,30 @@ const BottomBar = styled.div`
 `;
 
 const ABOUT = styled(NavLink)`
+  /* Desktop: left side goes dark when clicked → light text */
   color: ${(props) => (props.click ? props.theme.body : props.theme.text)};
   text-decoration: none;
   z-index: 1;
+
+  /* Mobile: bottom stays light → keep dark text */
+  ${(props) =>
+    props.click &&
+    mediaQueries(50)`
+      color: ${props.theme.text};
+    `}
 `;
 const SKILLS = styled(NavLink)`
+  /* Always on the light side (desktop right / mobile bottom) */
   color: ${(props) => props.theme.text};
   text-decoration: none;
+  z-index: 1;
+
+  /* If dark panel ever covers it on small screens mid-transition, stay readable */
+  ${(props) =>
+    props.click &&
+    mediaQueries(50)`
+      color: ${props.theme.text};
+    `}
 `;
 const DarkDiv = styled.div`
   position: absolute;
@@ -230,85 +260,43 @@ const Main = () => {
             <span>click here</span>
           </Center>
 
-          {mq ? (
-            <Contact
-              click={+click}
-              target="_blank"
-              href="mailto:adityarajavi05@gmail.com"
+          <Contact
+            click={+click}
+            target="_blank"
+            href="mailto:adityarajavi05@gmail.com"
+          >
+            <motion.h3
+              initial={{
+                y: -200,
+                transition: { type: "spring", duration: 1.5, delay: 1 },
+              }}
+              animate={{
+                y: 0,
+                transition: { type: "spring", duration: 1.5, delay: 1 },
+              }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
             >
-              <motion.h3
-                initial={{
-                  y: -200,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                animate={{
-                  y: 0,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                Say hi..
-              </motion.h3>
-            </Contact>
-          ) : (
-            <Contact
-              click={+false}
-              target="_blank"
-              href="mailto:adityarajavi05@gmail.com"
-            >
-              <motion.h3
-                initial={{
-                  y: -200,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                animate={{
-                  y: 0,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                Say hi..
-              </motion.h3>
-            </Contact>
-          )}
+              Say hi..
+            </motion.h3>
+          </Contact>
 
-          {mq ? (
-            <BLOG click={+click} onClick={() => setpath("blog")} to="/blog">
-              <motion.h2
-                initial={{
-                  y: -200,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                animate={{
-                  y: 0,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                Blog
-              </motion.h2>
-            </BLOG>
-          ) : (
-            <BLOG click={+false} onClick={() => setpath("blog")} to="/blog">
-              <motion.h2
-                initial={{
-                  y: -200,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                animate={{
-                  y: 0,
-                  transition: { type: "spring", duration: 1.5, delay: 1 },
-                }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                Blog
-              </motion.h2>
-            </BLOG>
-          )}
+          <BLOG click={+click} onClick={() => setpath("blog")} to="/blog">
+            <motion.h2
+              initial={{
+                y: -200,
+                transition: { type: "spring", duration: 1.5, delay: 1 },
+              }}
+              animate={{
+                y: 0,
+                transition: { type: "spring", duration: 1.5, delay: 1 },
+              }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+            >
+              Blog
+            </motion.h2>
+          </BLOG>
 
           <WORK click={+click} to="/work">
             <motion.h2
@@ -331,7 +319,7 @@ const Main = () => {
           <BottomBar>
             <ABOUT
               onClick={() => setClick(false)}
-              click={mq ? +false : +click}
+              click={+click}
               to="/about"
             >
               <motion.h2
@@ -351,7 +339,7 @@ const Main = () => {
               </motion.h2>
             </ABOUT>
 
-            <SKILLS to="/skills">
+            <SKILLS click={+click} to="/skills">
               <motion.h2
                 onClick={() => setpath("skills")}
                 initial={{

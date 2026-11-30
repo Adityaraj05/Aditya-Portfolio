@@ -1,6 +1,4 @@
-import React from "react";
-import { motion } from "framer-motion";
-// import { NavLink } from "react-router-dom";
+import { motion } from "motion/react";
 import styled from "styled-components";
 import { mediaQueries } from "./Themes";
 
@@ -46,7 +44,7 @@ const Box = styled(motion.a)`
 `;
 
 const Image = styled.div`
-  background-image: ${(props) => `url(${props.img})`};
+  background-image: ${(props) => `url(${props.$img})`};
   width: 100%;
   height: 60%;
   background-size: cover;
@@ -103,7 +101,7 @@ const Tag = styled.span`
   padding-right: 0.5rem;
 `;
 
-const Date = styled.span`
+const DateText = styled.span`
   padding: 0.5rem 0;
   ${mediaQueries(25)`
     
@@ -120,19 +118,19 @@ const item = {
   show: { scale: 1, transition: { type: "spring", duration: 0.5 } },
 };
 
-const BlogComponent = (props) => {
-  const { name, tags, date, imgSrc, link } = props.blog;
+const BlogComponent = ({ blog }) => {
+  const { name, tags, date, imgSrc, link } = blog;
   return (
     <Container variants={item}>
-      <Box target="_blank" href={`${link}`}>
-        <Image img={imgSrc} />
+      <Box target="_blank" rel="noopener noreferrer" href={link}>
+        <Image $img={imgSrc} role="img" aria-label={name} />
         <Title>{name}</Title>
         <HashTags>
-          {tags.map((t, id) => (
-            <Tag key={id}>#{t}</Tag>
+          {tags.map((t) => (
+            <Tag key={t}>#{t}</Tag>
           ))}
         </HashTags>
-        <Date>{date}</Date>
+        <DateText>{date}</DateText>
       </Box>
     </Container>
   );

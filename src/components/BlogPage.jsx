@@ -1,35 +1,26 @@
-import React from "react";
+import { useState } from "react";
 import styled from "styled-components";
-import { lazy, Suspense, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
-import img from "../assets/Images/patrick-tomasso-Oaqk7qqNh_c-unsplash.jpg";
-import { Blogs } from "../data/BlogData";
+import { Blogs, MEDIUM_PROFILE } from "../data/BlogData";
 
 import BlogComponent from "./BlogComponents";
-import Loading from "../subComponents/Loading";
-import { mediaQueries } from "./Themes";
-
-const AnchorComponent = lazy(() => import("../subComponents/Anchor"));
-const SocialIcons = lazy(() => import("../subComponents/SocialIcons"));
-const PowerButton = lazy(() => import("../subComponents/PowerButton"));
-const LogoComponent = lazy(() => import("../subComponents/LogoComponent"));
-const BigTitle = lazy(() => import("../subComponents/BigTitle"));
+import { mediaQueries, texture } from "./Themes";
+import AnchorComponent from "../subComponents/Anchor";
+import SocialIcons from "../subComponents/SocialIcons";
+import PowerButton from "../subComponents/PowerButton";
+import LogoComponent from "../subComponents/LogoComponent";
+import BigTitle from "../subComponents/BigTitle";
 
 const MainContainer = styled(motion.div)`
-  background-image: url(${img});
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-position: center;
+  ${texture};
+  color: ${(props) => props.theme.text};
+  min-height: 100vh;
 `;
 
 const Container = styled.div`
-  background-color: ${(props) => `rgba(${props.theme.bodyRgba},0.8)`};
-
-  //width:100vw;
   width: 100%;
-  height: auto;
+  min-height: 100vh;
   position: relative;
   padding-bottom: 5rem;
 `;
@@ -42,8 +33,6 @@ const Center = styled.div`
 
   ${mediaQueries(30)`
     padding-top: 7rem;
-    
-  
   `};
 `;
 
@@ -51,14 +40,30 @@ const Grid = styled(motion.div)`
   display: grid;
   grid-template-columns: repeat(2, minmax(calc(10rem + 15vw), 1fr));
 
-  grid-gap: calc(1rem + 2vw);
+  gap: calc(1rem + 2vw);
 
   ${mediaQueries(50)`
     grid-template-columns: 100%;
-
-    
-  
   `};
+`;
+
+const MoreLink = styled.a`
+  display: block;
+  width: fit-content;
+  margin: 3rem auto 0;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid ${(props) => props.theme.text};
+  color: ${(props) => props.theme.text};
+  font-family: "Karla", sans-serif;
+  text-decoration: none;
+  position: relative;
+  z-index: 5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    background-color: ${(props) => props.theme.text};
+    color: ${(props) => props.theme.body};
+  }
 `;
 
 const container = {
@@ -73,14 +78,12 @@ const container = {
 };
 
 const BlogPage = () => {
-  const [number, setNumber] = useState(0);
+  // Number of chain links needed to span the viewport height.
+  const [number] = useState(() =>
+    Math.max(0, Math.floor((window.innerHeight - 70) / 30))
+  );
 
-  useEffect(() => {
-    let num = (window.innerHeight - 70) / 30;
-    setNumber(parseInt(num));
-  }, []);
   return (
-    <Suspense fallback={<Loading />}>
       <MainContainer
         variants={container}
         initial="hidden"
@@ -88,11 +91,9 @@ const BlogPage = () => {
         exit={{ opacity: 0, transition: { duration: 0.5 } }}
       >
         <Container>
-          <LogoComponent />
-
+          <LogoComponent theme="dark" />
           <PowerButton />
-
-          <SocialIcons />
+          <SocialIcons theme="dark" />
           <AnchorComponent number={number} />
 
           <Center>
@@ -103,10 +104,13 @@ const BlogPage = () => {
             </Grid>
           </Center>
 
+          <MoreLink href={MEDIUM_PROFILE} target="_blank" rel="noopener noreferrer">
+            Read more on Medium →
+          </MoreLink>
+
           <BigTitle text="BLOG" top="5rem" left="5rem" />
         </Container>
       </MainContainer>
-    </Suspense>
   );
 };
 

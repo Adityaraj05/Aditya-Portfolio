@@ -1,0 +1,5 @@
+{
+  "framework": "vite",
+  "outputDirectory": "build",
+  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+}

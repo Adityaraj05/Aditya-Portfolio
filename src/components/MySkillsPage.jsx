@@ -1,20 +1,18 @@
-import React from "react";
-import { motion } from "framer-motion";
-import styled, { ThemeProvider } from "styled-components";
 import { lazy, Suspense } from "react";
+import { motion } from "motion/react";
+import styled, { ThemeProvider } from "styled-components";
+
 import { lightTheme, mediaQueries } from "./Themes";
-
 import { Design, Develope } from "./AllSvgs";
-import Loading from "../subComponents/Loading";
+import SocialIcons from "../subComponents/SocialIcons";
+import PowerButton from "../subComponents/PowerButton";
+import LogoComponent from "../subComponents/LogoComponent";
+import BigTitle from "../subComponents/BigTitle";
 
-//Components
-const SocialIcons = lazy(() => import("../subComponents/SocialIcons"));
-const PowerButton = lazy(() => import("../subComponents/PowerButton"));
-const LogoComponent = lazy(() => import("../subComponents/LogoComponent"));
+// Particles are heavy (canvas engine) — load them in their own chunk.
 const ParticlesComponent = lazy(() =>
   import("../subComponents/ParticleComponent")
 );
-const BigTitle = lazy(() => import("../subComponents/BigTitle"));
 
 const Box = styled(motion.div)`
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -263,8 +261,7 @@ const FloatingIcon = styled(motion.div)`
 const MySkillsPage = () => {
   return (
     <ThemeProvider theme={lightTheme}>
-      <Suspense fallback={<Loading />}>
-        <Box
+      <Box
           key="skills"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 1 } }}
@@ -295,7 +292,9 @@ const MySkillsPage = () => {
           <LogoComponent theme="light" />
           <PowerButton />
           <SocialIcons theme="light" />
-          <ParticlesComponent theme="light" />
+          <Suspense fallback={null}>
+            <ParticlesComponent theme="light" />
+          </Suspense>
 
           <Main
             initial={{ opacity: 0, y: 50 }}
@@ -353,7 +352,6 @@ const MySkillsPage = () => {
 
           <BigTitle text="Skills" top="80%" right="30%" />
         </Box>
-      </Suspense>
     </ThemeProvider>
   );
 };

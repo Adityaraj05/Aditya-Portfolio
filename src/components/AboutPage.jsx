@@ -1,22 +1,21 @@
-import React from "react";
-import { motion } from "framer-motion";
 import { lazy, Suspense } from "react";
+import { motion } from "motion/react";
 import styled, { keyframes, ThemeProvider } from "styled-components";
 
-import { DarkTheme, mediaQueries } from "./Themes";
+import { DarkTheme, mediaQueries, texture } from "./Themes";
 import astronaut from "../assets/Images/spaceman.png";
-import Loading from "../subComponents/Loading";
-//Components
-const SocialIcons = lazy(() => import("../subComponents/SocialIcons"));
-const PowerButton = lazy(() => import("../subComponents/PowerButton"));
-const LogoComponent = lazy(() => import("../subComponents/LogoComponent"));
+import SocialIcons from "../subComponents/SocialIcons";
+import PowerButton from "../subComponents/PowerButton";
+import LogoComponent from "../subComponents/LogoComponent";
+import BigTitle from "../subComponents/BigTitle";
+
+// Particles are heavy (canvas engine) — load them in their own chunk.
 const ParticlesComponent = lazy(() =>
   import("../subComponents/ParticleComponent")
 );
-const BigTitle = lazy(() => import("../subComponents/BigTitle"));
 
 const Box = styled(motion.div)`
-  background-color: ${(props) => props.theme.body};
+  ${texture};
   width: 100vw;
   height: 100vh;
   position: relative;
@@ -140,9 +139,8 @@ const ContentWrapper = styled.div`
 const AboutPage = () => {
   return (
     <ThemeProvider theme={DarkTheme}>
-      <Suspense fallback={<Loading />}>
-        <Box
-          key="skills"
+      <Box
+          key="about"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.5 } }}
           exit={{ opacity: 0, transition: { duration: 0.5 } }}
@@ -150,7 +148,9 @@ const AboutPage = () => {
           <LogoComponent theme="dark" />
           <PowerButton />
           <SocialIcons theme="dark" />
-          <ParticlesComponent theme="dark" />
+          <Suspense fallback={null}>
+            <ParticlesComponent theme="dark" />
+          </Suspense>
 
           <SpaceMan
             initial={{ right: "-20%", top: "100%" }}
@@ -160,7 +160,7 @@ const AboutPage = () => {
               transition: { duration: 2, delay: 0.5 },
             }}
           >
-            <img src={astronaut} alt="spaceman" />
+            <img src={astronaut} alt="Floating astronaut" decoding="async" />
           </SpaceMan>
           
           <Main
@@ -195,7 +195,6 @@ const AboutPage = () => {
 
           <BigTitle text="ABOUT" top="10%" left="15%" />
         </Box>
-      </Suspense>
     </ThemeProvider>
   );
 };

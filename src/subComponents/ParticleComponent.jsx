@@ -1,36 +1,28 @@
-import React from "react";
+import Particles, { ParticlesProvider } from "@tsparticles/react";
+import { loadSlim } from "@tsparticles/slim";
 import styled from "styled-components";
-import ConfigDark from "../config/particlesjs-config.json";
-import ConfigLight from "../config/particlesjs-config-light.json";
 
-// import Particles from "react-particles-js"
-import Particles from "react-tsparticles";
-import { loadFull } from "tsparticles";
+import { darkParticles, lightParticles } from "../config/particles";
 
 const Box = styled.div`
   position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 0;
 `;
 
-const ParticlesComponent = (props) => {
-  const particlesInit = async (main) => {
-    await loadFull(main);
-  };
+// Must be a stable reference: the engine is initialised once per app lifetime.
+const initEngine = (engine) => loadSlim(engine);
 
-  return (
-    <Box>
+const ParticlesComponent = ({ theme }) => (
+  <Box>
+    <ParticlesProvider init={initEngine}>
       <Particles
         id="tsparticles"
         style={{ position: "absolute", top: 0 }}
-        params={props.theme === "light" ? ConfigLight : ConfigDark}
-        init={particlesInit}
+        options={theme === "light" ? lightParticles : darkParticles}
       />
-    </Box>
-  );
-};
+    </ParticlesProvider>
+  </Box>
+);
 
 export default ParticlesComponent;

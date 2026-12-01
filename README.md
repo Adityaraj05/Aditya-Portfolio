@@ -1,6 +1,6 @@
-# Aditya Raj — Portfolio
+# Aditya Raj: Portfolio
 
-Personal portfolio built with React 19, Vite, React Router, Motion, styled-components and tsParticles.
+Single-page portfolio built with React 19, Vite, Motion and styled-components.
 
 ## Requirements
 
@@ -16,7 +16,6 @@ Personal portfolio built with React 19, Vite, React Router, Motion, styled-compo
 
 ## Structure
 
-- `src/components` — pages (Main, About, Skills, Work, Blog) and shared SVGs/theme
-- `src/subComponents` — small shared UI pieces (logo, social icons, sound bar, particles…)
-- `src/data` — blog and project content
-- `src/config/particles.js` — tsParticles options for the light/dark backgrounds
+- `src/data/profile.js`: **all content** (profile, hero code card, about facts, stats, experience, education, projects, skills, writing, certifications). Edit this to update the site.
+- `src/components`: one component per section (`Nav`, `Hero`, `About`, `Experience`, `Education`, `Projects`, `Skills`, `Writing`, `Contact`), shared primitives in `ui.jsx`, design tokens in `Themes.js`
+- `src/assets`: photo and résumé PDF (replace `Aditya_Resume.pdf` to update the download)

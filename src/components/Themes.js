@@ -1,34 +1,30 @@
 import { css } from "styled-components";
 
-// Charcoal palette: pages sit on a dark, grain-textured background.
-export const DarkTheme = {
-  body: "#111111",
-  text: "#FCF6F4",
-  fontFamily: "'Source Sans 3', sans-serif",
-  textRgba: "252, 246, 244",
-  bodyRgba: "17, 17, 17",
+// Clean light design tokens (white + soft blue, navy text).
+export const theme = {
+  bg: "#ffffff",
+  bgAlt: "#f8fafc",
+  bgAltGlass: "rgba(248, 250, 252, 0.72)", // tinted band that still lets the backdrop show through
+  surface: "#ffffff",
+  surfaceHover: "#ffffff",
+  border: "#e2e8f0",
+  borderStrong: "#cbd5e1",
+  text: "#0f172a",
+  textMuted: "#475569",
+  textFaint: "#94a3b8",
+  navy: "#0f172a",
+  accent: "#2563eb",
+  accentSoft: "#3b82f6",
+  accentTint: "rgba(37, 99, 235, 0.07)",
+  shadow: "0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06)",
+  shadowLg: "0 24px 60px rgba(15, 23, 42, 0.14)",
+  fontHeading: "'Manrope', system-ui, sans-serif",
+  fontBody: "'Manrope', system-ui, sans-serif",
+  guide: "36rem", // half the content column (Container max-width 72rem); layout guides sit here
+  fontMono: "'JetBrains Mono', ui-monospace, monospace",
 };
 
-// Kept as a separate export so pages can still opt into a theme by name.
-export const lightTheme = DarkTheme;
-
-// Soft charcoal radial gradient; the film grain is a global overlay (globalStyles).
-export const texture = css`
-  background-color: #111111;
-  background-image: radial-gradient(at 45% 83%, #1c1b1c, #101010 61%);
-  background-attachment: fixed;
-`;
-
-// Breakpoints in em, e.g. mediaQueries(breakpoints.md)
-export const breakpoints = {
-  sm: 20,
-  md: 30,
-  lg: 45,
-  xl: 60,
-  xxl: 75,
-};
-
-// Usage: ${mediaQueries(40)`width: 50vw;`} — supports prop interpolations.
+// Usage: ${mediaQueries(40)`width: 50vw;`}. Max-width in em, supports prop interpolations.
 export const mediaQueries =
   (key) =>
   (...args) =>

@@ -18,8 +18,8 @@ export const theme = {
   accentTint: "rgba(37, 99, 235, 0.07)",
   shadow: "0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06)",
   shadowLg: "0 24px 60px rgba(15, 23, 42, 0.14)",
-  fontHeading: "'Manrope', system-ui, sans-serif",
-  fontBody: "'Manrope', system-ui, sans-serif",
+  fontHeading: "'Inter', system-ui, sans-serif",
+  fontBody: "'Inter', system-ui, sans-serif",
   guide: "36rem", // half the content column (Container max-width 72rem); layout guides sit here
   fontMono: "'JetBrains Mono', ui-monospace, monospace",
 };

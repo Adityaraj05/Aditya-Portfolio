@@ -76,7 +76,7 @@ const Name = styled.h1`
   font-size: clamp(2.9rem, 1.8rem + 4.4vw, 5.25rem);
   font-weight: 800;
   line-height: 1.02;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   color: ${(p) => p.theme.navy};
   margin: 1.4rem 0 1.4rem;
 
